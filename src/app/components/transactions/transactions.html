@@ -1,1 +1,79 @@
+<div class="mat-elevation-z8">
+    <table mat-table [dataSource]="dataSource" matSort>
 
+        <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> ID </th>
+            <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="transactionDate">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Date </th>
+            <td mat-cell *matCellDef="let element"> {{element.transactionDate}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="description">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Description </th>
+            <td mat-cell *matCellDef="let element"> {{element.description}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="withdrawalAmount">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Withdrawal </th>
+            <td mat-cell *matCellDef="let element">
+                {{element.withdrawalAmount | currency:'USD':'symbol':'1.2-2'}}
+            </td>
+        </ng-container>
+
+        <ng-container matColumnDef="depositAmount">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Deposit </th>
+            <td mat-cell *matCellDef="let element">
+                {{element.depositAmount | currency:'USD':'symbol':'1.2-2'}}
+            </td>
+        </ng-container>
+
+        <ng-container matColumnDef="closingBalance">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Balance </th>
+            <td mat-cell *matCellDef="let element">
+                {{element.closingBalance | currency:'USD':'symbol':'1.2-2'}}
+            </td>
+        </ng-container>
+
+        <ng-container matColumnDef="category">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Category </th>
+            <td mat-cell *matCellDef="let element">
+                <mat-form-field appearance="outline" style="width: 100%;">
+                    <mat-select [(value)]="element.category" (selectionChange)="updateTransaction(element)">
+                        <mat-option *ngFor="let cat of categories" [value]="cat">
+                            {{ cat }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </td>
+        </ng-container>
+
+        <!-- Include (editable boolean checkbox) -->
+        <ng-container matColumnDef="include">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Include </th>
+            <td mat-cell *matCellDef="let element">
+                <mat-checkbox [(ngModel)]="element.include" (change)="updateTransaction(element)"
+                    color="primary"></mat-checkbox>
+            </td>
+        </ng-container>
+
+        <!-- <ng-container matColumnDef="category">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Category </th>
+      <td mat-cell *matCellDef="let element"> {{element.category}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="include">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Include </th>
+      <td mat-cell *matCellDef="let element"> {{element.include}} </td>
+    </ng-container> -->
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+    </table>
+
+    <mat-paginator [pageSizeOptions]="[ 10, 20, 50, 100]" showFirstLastButtons aria-label="Select page of transactions">
+    </mat-paginator>
+</div>

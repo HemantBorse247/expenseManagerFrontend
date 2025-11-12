@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { MatTableDataSource } from '@angular/material/table';
 import { Observable } from 'rxjs';
 
 // Define the expected response interface
@@ -16,6 +17,7 @@ export interface Transaction {
   transaction_date: Date;
   withdrawal_amount: number;
   category: string;
+  include: boolean;
 }
 
 export interface MonthlySummaryResponse {
@@ -81,5 +83,13 @@ export class TransactionService {
 
   getAllTransactions(): Observable<Transaction[]> {
     return this.http.get<Transaction[]>(`${this.baseUrl}`);
+  }
+
+  updateTransaction(transaction: Transaction): Observable<any> {
+    return this.http.put(`${this.baseUrl}/${transaction.id}`, transaction);
+  }
+
+  getAllCategories(): Observable<any> {
+    return this.http.get(`${this.baseUrl}/category`);
   }
 }
