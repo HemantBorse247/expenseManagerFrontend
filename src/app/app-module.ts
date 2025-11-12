@@ -2,6 +2,7 @@ import { provideHttpClient, withFetch } from '@angular/common/http';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms'; // For ngModel
 import { BrowserModule } from '@angular/platform-browser';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { App } from './app';
@@ -27,6 +28,8 @@ import { Stats } from './components/stats/stats';
 import { Upload } from './components/upload/upload';
 import { YearlyInfo } from './components/yearly-info/yearly-info';
 import { Transactions } from './components/transactions/transactions';
+import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+import { MatSort, MatSortModule } from '@angular/material/sort';
 
 @NgModule({
   declarations: [App, MonthlyInfo, Stats, Upload, YearlyInfo, Transactions],
@@ -48,6 +51,11 @@ import { Transactions } from './components/transactions/transactions';
     MatFormFieldModule,
     MatDatepickerModule,
     MatDatepicker,
+    MatPaginator,
+    MatPaginatorModule,
+    MatSort,
+    MatSortModule,
+    MatCheckboxModule
   ],
   providers: [provideHttpClient(withFetch())],
   bootstrap: [App],
