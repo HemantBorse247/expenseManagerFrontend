@@ -1,0 +1,16 @@
+.upload-card {
+  width: 100%; /* Adjust to fill content area */
+  max-width: 600px; /* Keep a max-width for better readability */
+  margin: 20px auto; /* Center card and add margin */
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.upload-card mat-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input[type="file"] {
+  padding: 10px 0;
+}

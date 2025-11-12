@@ -1,0 +1,10 @@
+<mat-card class="upload-card">
+    <mat-card-title>Upload Bank Transactions</mat-card-title>
+    <mat-card-content>
+        <input type="file" (change)="onFileSelected($event)" accept=".xlsx">
+        <button mat-raised-button color="primary" (click)="onUpload()" [disabled]="!selectedFile || uploading">
+            <span *ngIf="!uploading">Upload File</span>
+            <span *ngIf="uploading">Uploading...</span>
+        </button>
+    </mat-card-content>
+</mat-card>

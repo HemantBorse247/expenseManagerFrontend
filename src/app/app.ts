@@ -1,11 +1,21 @@
-import { Component, signal } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
+import { MatSidenav } from '@angular/material/sidenav';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.html',
   standalone: false,
-  styleUrl: './app.css'
+  styleUrl: './app.css',
 })
 export class App {
-  protected readonly title = signal('bankTransactionParser');
+  title = 'Bank Transaction Analyzer';
+
+  @ViewChild('sidenav') sidenav!: MatSidenav;
+
+  constructor() // private router: Router // Remove if not needed here anymore
+  {}
+
+  toggleSidenav(): void {
+    this.sidenav.toggle();
+  }
 }

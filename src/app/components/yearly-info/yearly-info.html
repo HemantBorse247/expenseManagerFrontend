@@ -1,0 +1,66 @@
+<mat-card class="monthly-info-card">
+    <mat-card-title>Yearly Financial Overview</mat-card-title>
+    <mat-card-content>
+
+        <div class="selection-controls">
+            <mat-form-field appearance="fill">
+                <mat-label>Select Year</mat-label>
+                <mat-select [(ngModel)]="selectedYear" (selectionChange)="fetchYearlySummary()">
+                    <mat-option *ngFor="let year of availableYears" [value]="year">
+                        {{ year }}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <button mat-raised-button color="primary" (click)="fetchYearlySummary()" [disabled]="isLoading">
+                {{ isLoading ? 'Loading...' : 'Refresh Data' }}
+            </button>
+        </div>
+
+        <div class="summary-cards-container" *ngIf="yearlySummary">
+            <mat-card class="summary-card">
+                <mat-card-header>
+                    <mat-icon mat-card-avatar>money_off</mat-icon>
+                    <mat-card-title>Total Withdrawals</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                    <p class="summary-value">{{ yearlySummary.total_withdrawal | currency:'INR':'symbol':'1.2-2' }}</p>
+                </mat-card-content>
+            </mat-card>
+
+            <mat-card class="summary-card">
+                <mat-card-header>
+                    <mat-icon mat-card-avatar>attach_money</mat-icon>
+                    <mat-card-title>Total Deposits</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                    <p class="summary-value">{{ yearlySummary.total_deposit | currency:'INR':'symbol':'1.2-2' }}</p>
+                </mat-card-content>
+            </mat-card>
+
+            <mat-card class="summary-card">
+                <mat-card-header>
+                    <mat-icon mat-card-avatar>compare_arrows</mat-icon>
+                    <mat-card-title>Net Flow</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                    <p class="summary-value">{{ yearlySummary.net_flow | currency:'INR':'symbol':'1.2-2' }}</p>
+                </mat-card-content>
+            </mat-card>
+
+            <mat-card class="summary-card">
+                <mat-card-header>
+                    <mat-icon mat-card-avatar>receipt</mat-icon>
+                    <mat-card-title>Transactions Count</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                    <p class="summary-value">{{ yearlySummary.num_transactions | number:'1.0-0' }}</p>
+                </mat-card-content>
+            </mat-card>
+        </div>
+
+        <div *ngIf="!yearlySummary && !isLoading" class="no-data-message">
+            <p>Select a month and year to view financial summary.</p>
+        </div>
+    </mat-card-content>
+</mat-card>

@@ -1,0 +1,86 @@
+.monthly-info-card {
+  margin: 20px auto;
+  max-width: 900px;
+  width: 100%;
+}
+
+.selection-controls {
+  display: flex;
+  gap: 20px;
+  align-items: flex-end; /* Align items at the bottom */
+  margin-bottom: 30px;
+  flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+.selection-controls mat-form-field {
+  flex: 1; /* Allow form fields to take available space */
+  min-width: 150px; /* Minimum width for form fields */
+}
+
+.summary-cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Responsive grid for cards */
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.summary-card {
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease-in-out;
+  display: flex; /* Use flexbox for header and content alignment */
+  flex-direction: column;
+  justify-content: center; /* Center content vertically */
+  align-items: center; /* Center content horizontally */
+  padding: 15px; /* Adjust padding */
+}
+
+.summary-card:hover {
+  transform: translateY(-5px);
+}
+
+.summary-card .mat-card-header {
+  width: 100%; /* Ensure header takes full width */
+  justify-content: center; /* Center items in header */
+  margin-bottom: 10px; /* Space between header and content */
+}
+
+.summary-card .mat-card-avatar {
+  background-color: #3f51b5; /* Primary color for icon background */
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px; /* Icon size */
+  height: 48px;
+  width: 48px;
+  border-radius: 50%;
+  margin-right: 0; /* No margin on right if centered */
+}
+
+.summary-card .mat-card-title {
+  font-size: 1.1em;
+  margin-top: 10px; /* Space between avatar and title */
+  color: #3f51b5;
+}
+
+.summary-card .mat-card-content {
+  width: 100%; /* Ensure content takes full width */
+  padding: 0; /* Remove default card content padding */
+  display: flex;
+  justify-content: center;
+}
+
+.summary-value {
+  font-size: 1.8em;
+  font-weight: bold;
+  color: #000;
+  margin: 0;
+}
+
+.no-data-message {
+  text-align: center;
+  margin-top: 40px;
+  font-style: italic;
+  color: #666;
+}

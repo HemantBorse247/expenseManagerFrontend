@@ -1,0 +1,87 @@
+<mat-card class="monthly-info-card">
+  <mat-card-title>Monthly Financial Overview</mat-card-title>
+  <mat-card-content>
+
+    <div class="selection-controls">
+      <mat-form-field appearance="fill">
+        <mat-label>Choose start date</mat-label>
+        <input matInput [matDatepicker]="pickerStart" [(ngModel)]="startDate">
+        <mat-hint>MM/DD/YYYY</mat-hint>
+        <mat-datepicker-toggle matIconSuffix [for]="pickerStart"></mat-datepicker-toggle>
+        <mat-datepicker #pickerStart></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Choose end date</mat-label>
+        <input matInput [matDatepicker]="pickerEnd" [(ngModel)]="endDate">
+        <mat-hint>MM/DD/YYYY</mat-hint>
+        <mat-datepicker-toggle matIconSuffix [for]="pickerEnd"></mat-datepicker-toggle>
+        <mat-datepicker #pickerEnd></mat-datepicker>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" (click)="fetchCustomSummary()" [disabled]="!startDate || !endDate">Get
+        Summary</button>
+    </div>
+
+    <div class="summary-cards-container" *ngIf="monthlySummary">
+      <mat-card class="summary-card">
+        <mat-card-header>
+          <mat-icon mat-card-avatar>money_off</mat-icon>
+          <mat-card-title>Total Withdrawals</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="summary-value">{{ monthlySummary.totalWithdrawal | currency:'INR':'symbol':'1.2-2' }}</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="summary-card">
+        <mat-card-header>
+          <mat-icon mat-card-avatar>attach_money</mat-icon>
+          <mat-card-title>Total Deposits</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="summary-value">{{ monthlySummary.totalDeposit | currency:'INR':'symbol':'1.2-2' }}</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="summary-card">
+        <mat-card-header>
+          <mat-icon mat-card-avatar>compare_arrows</mat-icon>
+          <mat-card-title>Net Flow</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="summary-value">{{ monthlySummary.netFlow | currency:'INR':'symbol':'1.2-2' }}</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="summary-card">
+        <mat-card-header>
+          <mat-icon mat-card-avatar>receipt</mat-icon>
+          <mat-card-title>Transactions Count</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="summary-value">{{ monthlySummary.numberOfTransactions | number:'1.0-0' }}</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- <mat-card class="category-spend-card" *ngIf="monthlySummary">
+      <mat-card-title>Category-wise Spending</mat-card-title>
+      <mat-card-content>
+        <div *ngIf="(monthlySummary.categorySpendMap | keyvalue).length === 0" class="no-category-data">
+          <p>No categorized spending for this month.</p>
+        </div>
+        <mat-list *ngIf="(monthlySummary.categorySpendMap | keyvalue).length > 0">
+          <mat-list-item *ngFor="let item of monthlySummary.categorySpendMap | keyvalue; trackBy: trackByCategory">
+            <span matListItemTitle>{{ item.key | titlecase }}</span>
+            <span matListItemLine>{{ item.value | currency:'INR':'symbol':'1.2-2' }}</span>
+          </mat-list-item>
+        </mat-list>
+      </mat-card-content>
+    </mat-card> -->
+
+    <div *ngIf="!monthlySummary" class="no-data-message">
+      <p>Select the start and end dates to view financial summary.</p>
+    </div>
+  </mat-card-content>
+</mat-card>
