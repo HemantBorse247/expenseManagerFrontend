@@ -16,8 +16,14 @@ export interface Transaction {
   description: string;
   transaction_date: Date;
   withdrawal_amount: number;
-  category: string;
+  category: Category;
   include: boolean;
+}
+
+export interface Category {
+  id: string;
+	cat_name: string;
+	cat_value: string ;
 }
 
 export interface MonthlySummaryResponse {
@@ -92,4 +98,6 @@ export class TransactionService {
   getAllCategories(): Observable<any> {
     return this.http.get(`${this.baseUrl}/category`);
   }
+
+
 }
