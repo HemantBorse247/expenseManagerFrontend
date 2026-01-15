@@ -30,6 +30,7 @@ import { YearlyInfo } from './components/yearly-info/yearly-info';
 import { Transactions } from './components/transactions/transactions';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatSort, MatSortModule } from '@angular/material/sort';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 
 @NgModule({
   declarations: [App, MonthlyInfo, Stats, Upload, YearlyInfo, Transactions],
@@ -55,7 +56,8 @@ import { MatSort, MatSortModule } from '@angular/material/sort';
     MatPaginatorModule,
     MatSort,
     MatSortModule,
-    MatCheckboxModule
+    MatCheckboxModule,
+    MatDialogModule
   ],
   providers: [provideHttpClient(withFetch())],
   bootstrap: [App],

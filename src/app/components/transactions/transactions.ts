@@ -1,12 +1,13 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import {
   Transaction,
   TransactionService,
 } from '../../../services/transaction.service';
-import { MatSort } from '@angular/material/sort';
 
 @Component({
   selector: 'app-transactions',
@@ -30,7 +31,8 @@ export class Transactions implements OnInit {
   dataSource = new MatTableDataSource<Transaction>();
   constructor(
     private transactionService: TransactionService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private dialog: MatDialog
   ) {}
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
@@ -49,7 +51,7 @@ export class Transactions implements OnInit {
       },
     });
     this.transactionService.getAllTransactions().subscribe({
-      next: (res: Transaction[]) => {
+      next: (res: any) => {
         this.transactionResponse = res;
         this.dataSource.data = this.transactionResponse;
         console.log(res);
@@ -69,9 +71,9 @@ export class Transactions implements OnInit {
   }
   updateTransaction(element: Transaction): void {
     console.log(element);
-    /*
     this.transactionService.updateTransaction(element).subscribe({
       next: () => {
+        this.refreshTable();
         this.snackBar.open('Transaction updated successfully', 'Close', {
           duration: 2000,
         });
@@ -83,6 +85,12 @@ export class Transactions implements OnInit {
         });
       },
     });
-    */
+  }
+
+  refreshTable() {
+    this.transactionService.getAllTransactions().subscribe((res) => {
+      this.transactionResponse = res;
+      this.dataSource.data = this.transactionResponse;
+    });
   }
 }

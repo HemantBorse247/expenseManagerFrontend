@@ -10,6 +10,7 @@ export interface UploadResponse {
 }
 
 export interface Transaction {
+  e: {};
   id: string;
   closing_balance: number;
   deposit_amount: number;
@@ -22,8 +23,8 @@ export interface Transaction {
 
 export interface Category {
   id: string;
-	cat_name: string;
-	cat_value: string ;
+  cat_name: string;
+  cat_value: string;
 }
 
 export interface MonthlySummaryResponse {
@@ -77,9 +78,13 @@ export class TransactionService {
     );
   }
 
-  getCustomSummary(dateObj: { startdate: Date | null; enddate: Date | null; }): Observable<MonthlySummaryResponse> {
+  getCustomSummary(dateObj: {
+    startdate: Date | null;
+    enddate: Date | null;
+  }): Observable<MonthlySummaryResponse> {
     return this.http.post<MonthlySummaryResponse>(
-      `${this.baseUrl}/customSummary`, dateObj
+      `${this.baseUrl}/customSummary`,
+      dateObj
     );
   }
 
@@ -87,8 +92,8 @@ export class TransactionService {
     return this.http.get<YearlySummary>(`${this.baseUrl}/summary/${year}`);
   }
 
-  getAllTransactions(): Observable<Transaction[]> {
-    return this.http.get<Transaction[]>(`${this.baseUrl}`);
+  getAllTransactions(): Observable<any> {
+    return this.http.get<any>(`${this.baseUrl}`);
   }
 
   updateTransaction(transaction: Transaction): Observable<any> {
@@ -98,6 +103,4 @@ export class TransactionService {
   getAllCategories(): Observable<any> {
     return this.http.get(`${this.baseUrl}/category`);
   }
-
-
 }
